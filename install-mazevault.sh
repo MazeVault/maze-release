@@ -256,6 +256,7 @@ LICENSE_SERVER_URL=https://license.mazevault.com
 ENABLE_LICENSE_CHECK=true
 # Enable MazeVault's built-in ACME (RFC 8555) server scheduler (set "false" to disable)
 ENABLE_ACME_SERVER=true
+AGENT_REQUIRE_SIGNED_REQUESTS=false
 # Days to retain terminal-state pre-rotation backups before cleanup (default: 7).
 # Backups needing manual recovery (failed auto-rollback) are never auto-deleted.
 MAZEVAULT_ROTATION_BACKUP_RETENTION_DAYS=7
@@ -528,6 +529,7 @@ services:
       BUILD_AUTH_SECRET: ${BUILD_AUTH_SECRET}
       ENABLE_LICENSE_CHECK: ${ENABLE_LICENSE_CHECK:-true}
       ENABLE_ACME_SERVER: ${ENABLE_ACME_SERVER:-true}
+      AGENT_REQUIRE_SIGNED_REQUESTS: ${AGENT_REQUIRE_SIGNED_REQUESTS:-false}
       MAZEVAULT_ROTATION_BACKUP_RETENTION_DAYS: ${MAZEVAULT_ROTATION_BACKUP_RETENTION_DAYS:-7}
     volumes:
       - certs:/certs:ro
